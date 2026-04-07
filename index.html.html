@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Для тебя ❤️</title>
+<style>
+    html, body {
+        margin: 0;
+        padding: 0;
+        height: 100%;
+        width: 100%;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        overflow: hidden;
+        position: relative;
+        background: linear-gradient(135deg, #FF5E5E, #FFB86C);
+        transition: background 1s ease; /* плавный переход */
+    }
+
+    .container {
+        max-width: 700px;
+        z-index: 2;
+    }
+
+    h1 {
+        font-size: 28px;
+        margin-bottom: 20px;
+        color: white;
+        text-shadow: 2px 2px 5px #000;
+    }
+
+    button {
+        padding: 10px 25px;
+        font-size: 18px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        background: white;
+        color: #ff4b6e;
+        margin: 0 10px;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        background: #ffe6eb;
+    }
+
+    .final {
+        font-size: 20px;
+        margin-top: 20px;
+        opacity: 0.8;
+    }
+
+    .heart {
+        position: absolute;
+        animation: fall linear infinite;
+        z-index: 1;
+    }
+
+    @keyframes fall {
+        0% { transform: translateY(-50px) rotate(0deg); }
+        100% { transform: translateY(100vh) rotate(360deg); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1 id="text">Нажми стрелочку ❤️</h1>
+    <div>
+        <button onclick="prevLine()">⬅️</button>
+        <button onclick="nextLine()">➡️</button>
+    </div>
+    <div id="final" class="final"></div>
+</div>
+
+<script>
+    const lyrics = [
+        "Я просто слепну ведь твоей красоты не может выдержать глаз",
+        "И мне прозреть приходится что бы еще хотя бы раз увидеть тебя",
+        "Голую",
+        "Худую или полную",
+        "Прыщавой или чистою",
+        "Мне честно просто похую",
+        "А-А-А-А-ХУИТЕЛЬНА",
+        "О-О-О-О-СЛЕПИТЕЛЬНА",
+        "Невозможно совсем не любить тебя",
+        "Руки целовал твоим родителям",
+        "Все другие телки на любителя",
+        "*музыка, представь ее в голове*",
+        "Я выполню любую твою просьбу, будто Монолит",
+        "Зачем ты сбросил её с неба, Господь?",
+        "Её дом это Олимп",
+        "И мой ебальник светится",
+        "Как малая медведица",
+        "Какая ты пиздатая досталась мне не верится!",
+        "Мне просто не верится!!!!!!!!!",
+        "KSB muzic - Ослепительна"
+    ];
+
+    const gradients = [
+        "linear-gradient(135deg, #FF5E5E, #FFB86C)",
+        "linear-gradient(135deg, #FFF56E, #7AFF70)",
+        "linear-gradient(135deg, #6EEBFF, #A87EFF)",
+        "linear-gradient(135deg, #FF6EF0, #FF8C8C)",
+        "linear-gradient(135deg, #FFD700, #40E0D0)",
+        "linear-gradient(135deg, #FF69B4, #ADFF2F)",
+        "linear-gradient(135deg, #00BFFF, #FF4500)",
+        "linear-gradient(135deg, #8A2BE2, #FF1493)",
+        "linear-gradient(135deg, #00FF7F, #1E90FF)",
+        "linear-gradient(135deg, #FF6347, #FF00FF)"
+    ];
+
+    let index = 0;
+    let heartsPerClick = 1;
+
+    function createHeart() {
+        for(let i=0; i<heartsPerClick; i++){
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.fontSize = (20 + Math.random() * 25) + "px";
+            heart.style.color = `hsl(${Math.random()*360}, 100%, 70%)`;
+            heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+            heart.innerText = "❤️";
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 7000);
+        }
+    }
+
+    function nextLine() {
+        if(index < lyrics.length) {
+            document.getElementById("text").innerText = lyrics[index];
+            document.body.style.background = gradients[index % gradients.length]; // плавный градиент
+            heartsPerClick = Math.min(5, heartsPerClick+1);
+            createHeart();
+            index++;
+        } else {
+            document.getElementById("text").innerText = "❤️";
+            document.getElementById("final").innerText = "KSB muzic - Ослепительна";
+        }
+    }
+
+    function prevLine() {
+        if(index > 1){
+            index -= 2;
+            heartsPerClick = Math.max(1, heartsPerClick-1);
+            nextLine();
+        }
+    }
+
+    // постоянное падение 1 сердечка каждые 1.5 сек
+    setInterval(() => {
+        heartsPerClick = 1;
+        createHeart();
+    }, 1500);
+</script>
+
+</body>
+</html>
